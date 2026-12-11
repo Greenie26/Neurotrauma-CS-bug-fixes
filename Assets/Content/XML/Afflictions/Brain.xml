@@ -61,6 +61,24 @@
       <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="128,640,128,128" color="195,177,60,255" origin="0,0"/>
     </Affliction>
 
+	  <!-- Ataxia. Not Visible-->
+	  <Affliction
+	  name=""
+	  description=""
+	  identifier="ataxia"
+
+	  healableinmedicalclinic="false"
+	  targets="human"
+	  limbspecific="false"
+	  indicatorlimb="Head"
+
+	  showinhealthscannerthreshold="999"
+	  showiconthreshold="999"
+	  maxstrength="100">
+
+		  <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,0" sheetelementsize="128,128" origin="0,0"/>
+	  </Affliction>
+
     <!-- Seizure. Visible in Health UI and Scanner. -->
     <Affliction
       name=""

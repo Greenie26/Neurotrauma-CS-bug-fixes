@@ -1678,6 +1678,27 @@ public class NTAfflictionsToAdd
             .Build()
             );
 
+        // Ataxia
+        // Not constant; gets applied by other sources.
+        // Type: Non-Limb Specific
+        // Cause By: Concussion, neurotrauma........
+        // Effects: Cursor sway, occasional tripping, slurred speech (make pitch higher?)
+        AfflictionsToAdd.Add(
+            builder.New("ataxia")
+            .SetUpdateAction((C, ID, Limb, dT) =>
+            {
+                C.AddAffliction(ID, -1f * dT);
+                float strNeurotrauma = C.GetAfflictionStrength("neurotrauma");
+                float strConcussion = C.GetAfflictionStrength("concussion");
+                float normalizedNeurotrauma = HF.Clamp((strNeurotrauma - 50f) / (100f - 50f), 0f, 1f); //50-100 neuro?
+                float normalizedConcussion = HF.Clamp((strConcussion) / (10f), 0f, 1f); // 0-10 concussion 
+
+                HF.Print($"neurotrauma : {strNeurotrauma} (normalized 80-100 {normalizedNeurotrauma} " +
+                    $"| Concussion : {strConcussion} (normalized 0-100 {normalizedConcussion})");
+            })
+            .Build()
+         );
+
         // Seizure
         // Not constant; gets applied by other sources.
         // Type: Non-Limb Specific
